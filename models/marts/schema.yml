@@ -1,0 +1,44 @@
+models:
+  - name: fact_orders
+    description: "One row per order."
+    columns:
+      - name: order_id
+        description: "Primary key."
+        tests:
+          - unique
+          - not_null
+      - name: customer_record_id
+        description: "Foreign key to dim_customers.customer_id."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_order_record_id
+      - name:  total_price
+        tests:
+          - not_null
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ['delivered','shipped','canceled','unavailable','invoiced','processing','created','approved']
+      - name: gross_order_value
+        description: "Total order value including freight, in BRL. Calculated as total_price + total_freight."
+      - name: delivery_duration_days
+        description: "Number of days between purchase and delivery. Calculated as datediff('day',purchase_timestamp,delivery_timestamp)."
+
+  - name: dim_customers
+    description: "One row per customer."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+        description: "Primary key."
+      - name: state
+        tests:
+          - not_null
+      - name: city
+        tests:
+          - not_null
+      - name: delivery_rate
+        description: "percentage of orders that were delivered. Calculated as delivered_orders/NULLIF(total_orders,0)."

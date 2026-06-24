@@ -1,0 +1,12 @@
+
+sources:
+  - name: raw
+    database: ecommerce
+    schema: raw
+    tables:
+      - name: raw_customers
+      - name: raw_orders
+      - name: raw_order_items
+      - name: raw_order_payments
+      - name: raw_products
+      - name: raw_sellers

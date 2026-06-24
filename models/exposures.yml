@@ -1,0 +1,15 @@
+exposures:
+  - name: customer_revenue_dashboard
+    type: dashboard
+    maturity: high
+    url: https://example-bi-tool.com/dashboards/customer-revenue
+    description: >
+      Dashboard showing customer lifetime value, delivery performance,
+      and order trends by state. Used by the leadership team for
+      monthly business reviews.
+    depends_on:
+      - ref('fact_orders')
+      - ref('dim_customers')
+    owner:
+      name: Neeraj
+      email: neeraj@example.com
